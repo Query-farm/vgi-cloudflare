@@ -11,4 +11,4 @@ Layout:
 The entry point is ../cloudflare_worker.py.
 """
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"

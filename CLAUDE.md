@@ -372,6 +372,7 @@ Run pytest with `--rootdir=. -o "addopts="` so it ignores any parent pytest conf
 
 ## Deployment (Fly.io)
 
-`Dockerfile` installs the package (`.[serve]`, from PyPI) and runs
-`vgi-cloudflare-http`. `fly.toml` scales to zero with a `/health` check.
+`Dockerfile` installs the package (`.[serve]`, from PyPI); `docker-entrypoint.sh` runs
+`vgi-cloudflare-http` on `$PORT` by default, or the stdio worker with `stdio`. Tags
+publish `ghcr.io/query-farm/vgi-cloudflare:X.Y.Z` (`docker-publish.yml`; `main` -> `:edge`). `fly.toml` scales to zero with a `/health` check.
 `make deploy` chains build → smoke-test → push → `fly deploy`.

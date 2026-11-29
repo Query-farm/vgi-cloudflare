@@ -763,8 +763,10 @@ agrees with filtering in SQL), not account-specific values, so they pass for any
 
 ## Deployment
 
-`Dockerfile` installs the package from PyPI dependencies and runs
-`vgi-cloudflare-http`; `fly.toml` scales to zero with a `/health` check.
+`Dockerfile` builds one image serving both transports: HTTP on `$PORT` (default 8000) by
+default, or `stdio` as the first argument. Every `vX.Y.Z` tag publishes it as
+`ghcr.io/query-farm/vgi-cloudflare:X.Y.Z` (and `:latest`; `main` publishes `:edge`) via
+`.github/workflows/docker-publish.yml`. `fly.toml` scales to zero with a `/health` check.
 `make deploy` builds, smoke-tests the image, pushes it, and runs `fly deploy`.
 
 ## License
