@@ -72,16 +72,6 @@ the Cloudflare API, not accidental sprawl.\
 "cloudflare.email.allow_policies" = { ignore = [
   { code = "VGI317", kind = "tooling-bug", reason = "verify_sender is a BOOLEAN; the rule reads 'DMARC, SPF, or DKIM' in its description as a value list" },
 ] }
-# Matches exactly onramps and providers, which share order_by's description.
-"cloudflare.magic.[op][nr][ro][av]*s" = { ignore = [
-  { code = "VGI317", kind = "tooling-bug", reason = "order_by's allowed fields appear only in prose; the spec declares no enum to make machine-readable" },
-] }
-"cloudflare.magic.resources" = { ignore = [
-  { code = "VGI317", kind = "tooling-bug", reason = "order_by's allowed fields appear only in prose; the spec declares no enum to make machine-readable" },
-] }
-"cloudflare.magic.*filters" = { ignore = [
-  { code = "VGI317", kind = "tooling-bug", reason = "mode's values appear only in prose (filters and tcp_flow_protection_filters share it); the spec declares no enum to make machine-readable" },
-] }
 "cloudflare.zero_trust.*device*" = { ignore = [
   { code = "VGI317", kind = "tooling-bug", reason = "include is a comma-separated list (device and physical_devices share it); choices would allow only a single value" },
 ] }
