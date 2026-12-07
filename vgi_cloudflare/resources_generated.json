@@ -23284,6 +23284,11 @@
    "query_params": [
     {
      "api_name": null,
+     "choices": [
+      "enabled",
+      "disabled",
+      "monitoring"
+     ],
      "doc": "The mode of the filters to get. Optional. Valid values: 'enabled', 'disabled', 'monitoring'.",
      "name": "mode",
      "type": "string"
@@ -23425,6 +23430,11 @@
    "query_params": [
     {
      "api_name": null,
+     "choices": [
+      "enabled",
+      "disabled",
+      "monitoring"
+     ],
      "doc": "The mode of the filters to get. Optional. Valid values: 'enabled', 'disabled', 'monitoring'.",
      "name": "mode",
      "type": "string"
@@ -24151,6 +24161,12 @@
    "query_params": [
     {
      "api_name": null,
+     "choices": [
+      "updated_at",
+      "id",
+      "cloud_type",
+      "name"
+     ],
      "doc": "One of [\"updated_at\", \"id\", \"cloud_type\", \"name\"].",
      "name": "order_by",
      "type": "string"
@@ -24291,6 +24307,12 @@
     },
     {
      "api_name": null,
+     "choices": [
+      "updated_at",
+      "id",
+      "cloud_type",
+      "name"
+     ],
      "doc": "One of [\"updated_at\", \"id\", \"cloud_type\", \"name\"].",
      "name": "order_by",
      "type": "string"
@@ -24550,6 +24572,11 @@
     },
     {
      "api_name": null,
+     "choices": [
+      "id",
+      "resource_type",
+      "region"
+     ],
      "doc": "One of [\"id\", \"resource_type\", \"region\"].",
      "name": "order_by",
      "type": "string"

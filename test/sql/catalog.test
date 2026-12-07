@@ -84,3 +84,15 @@ SELECT * FROM cf.accounts.user();
 statement error
 SELECT * FROM cf.dns.record('only-one-arg');
 ----
+
+# Documented finite choices are discoverable without credentials.
+query T
+SELECT arg_choices FROM vgi_function_arguments(catalog := 'cf')
+WHERE schema_name = 'magic' AND function_name = 'filters' AND arg_name = 'mode';
+----
+["enabled", "disabled", "monitoring", ""]
+
+statement error
+SELECT * FROM cf.magic.filters('acct-test', mode := 'invalid');
+----
+<REGEX>:.*

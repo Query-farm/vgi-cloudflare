@@ -64,6 +64,25 @@ MAX_COLUMNS = 64
 DEFAULT_PER_PAGE = 100  # ResourceDescriptor.per_page's default
 MAX_DEPTH = 10
 
+# The pinned OpenAPI documents these closed sets in prose rather than enum.
+# Scope overrides to the exact operation and parameter; never infer enums from
+# arbitrary descriptions. Explicit upstream enums take precedence on refresh.
+QUERY_CHOICES = {
+    ("/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/filters", "mode"): (
+        "enabled",
+        "disabled",
+        "monitoring",
+    ),
+    ("/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters", "mode"): (
+        "enabled",
+        "disabled",
+        "monitoring",
+    ),
+    ("/accounts/{account_id}/magic/cloud/onramps", "order_by"): ("updated_at", "id", "cloud_type", "name"),
+    ("/accounts/{account_id}/magic/cloud/providers", "order_by"): ("updated_at", "id", "cloud_type", "name"),
+    ("/accounts/{account_id}/magic/cloud/resources", "order_by"): ("id", "resource_type", "region"),
+}
+
 
 class Spec:
     """OpenAPI spec with a cached $ref resolver and schema-flattening helpers."""
@@ -697,6 +716,7 @@ def build_descriptor(spec: Spec, path: str, op: dict[str, Any]) -> dict[str, Any
                     "name": sanitize(nm),
                     "doc": truncate(spec.describe(pr) or spec.describe(pr.get("schema")), 300),
                     "api_name": nm if sanitize(nm) != nm else None,
+                    **({"choices": list(QUERY_CHOICES[(path, nm)])} if (path, nm) in QUERY_CHOICES else {}),
                     **query_param_typing(spec, pr),
                 }
             )
